@@ -1,0 +1,18 @@
+class Solution {
+    public char findTheDifference(String s, String t) {
+        int[] a;
+        a=new int[128];
+        for(int i=0;i<s.length();i++) {
+            a[s.charAt(i)]++;
+        }
+        for(int i=0;i<t.length();i++) {
+            a[t.charAt(i)]--;
+        }
+         for(int i=0; i<128; i++) {
+            if(a[i] == -1) {
+                return (char)i;
+            }
+        }
+        return 'o';
+    }
+}
