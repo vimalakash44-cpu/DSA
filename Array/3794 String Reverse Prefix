@@ -1,0 +1,15 @@
+class Solution {
+    public String reversePrefix(String s, int k) {
+        StringBuilder s1=new StringBuilder();
+        for(int i=0;i<k;i++){
+            s1.append(s.charAt(i));
+        }
+        s1.reverse();
+        if(k < s.length()){
+            for(int i=k;i<s.length();i++){
+                s1.append(s.charAt(i));
+            }
+        }
+        return s1.toString();
+    }
+}
