@@ -1,0 +1,27 @@
+class Solution {
+    public long dividePlayers(int[] skill) {
+        int n = skill.length;
+        long sum = 0;
+        for (int i = 0; i < n; i++) {
+            sum += skill[i];
+        }
+        int c = n / 2;
+        if (sum % c != 0) {
+            return -1;
+        }
+        long ha = sum / c;
+        Arrays.sort(skill);
+        int left = 0;
+        int right = n - 1;
+        long chem = 0;
+        while (left < right) {
+            if ((long)skill[left] + skill[right] != ha) {
+                return -1;
+            }
+            chem += (long)skill[left] * skill[right];
+            left++;
+            right--;
+        }
+        return chem;
+    }
+}
